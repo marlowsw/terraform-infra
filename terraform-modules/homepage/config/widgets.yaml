@@ -1,7 +1,7 @@
 - resources:
     cpu: true
     memory: true
-    disk: true
+    disk: /
 
 - search:
     provider: google

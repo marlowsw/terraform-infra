@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="sky" cx="65%" cy="70%" r="69%">
+      <stop stop-color="#bf306e"/><stop offset=".32" stop-color="#492061"/>
+      <stop offset=".73" stop-color="#101333"/><stop offset="1" stop-color="#05091b"/>
+    </radialGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffa46c"/><stop offset="1" stop-color="#ff148c"/>
+    </linearGradient>
+    <pattern id="bands" width="320" height="16" patternUnits="userSpaceOnUse">
+      <rect width="320" height="12" fill="white"/>
+    </pattern>
+    <mask id="lines"><rect width="1600" height="900" fill="url(#bands)"/><rect width="1600" height="490" fill="white"/></mask>
+    <pattern id="windows" width="31" height="57" patternUnits="userSpaceOnUse">
+      <path stroke="#49eaff" d="M4 7h6m3 0h3M8 31h4M20 43h6"/>
+      <path stroke="#ff53bb" d="M18 17h8M3 50h4"/>
+    </pattern>
+    <pattern id="stars" width="373" height="211" patternUnits="userSpaceOnUse">
+      <path stroke="#b5dfff" d="M35 73h2M251 119h1M175 17h2M317 52h1M82 175h1M120 123h1M286 191h2"/>
+    </pattern>
+    <g id="city">
+      <path id="blocks" d="M0 720V310h60v84h22V235h17v-28h53v206h28v55h39V344h53v172h24v-69h68v138h26V392h24v-35h40v35h17v184h32v-79h55v119h22v-68h84v102h32v-77h45v45h59v102Z"/>
+      <use xlink:href="#blocks" fill="url(#windows)" opacity=".45"/>
+      <path fill="none" stroke="#13ddea" stroke-width="3" d="M150 379V209h-49M270 481V346h-42M469 532V394h-15M414 357v-93M662 623v-73h-34"/>
+      <path fill="none" stroke="#fa358c" stroke-width="4" d="M85 241v128m0 8v20M402 413v93m8-93v93M505 502h50M302 455h58"/>
+    </g>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="600" fill="url(#stars)" opacity=".42"/>
+  <circle cx="1030" cy="550" r="158" fill="url(#sun)" mask="url(#lines)" opacity=".78"/>
+  <g fill="#271541" opacity=".65">
+    <use xlink:href="#city" transform="translate(140 160) scale(1 .76)"/>
+    <use xlink:href="#city" transform="translate(1440 280) scale(-1 .59)"/>
+  </g>
+  <g fill="#080b22">
+    <use xlink:href="#city"/>
+    <use xlink:href="#city" transform="translate(1600 36) scale(-1 .95)"/>
+  </g>
+  <rect y="720" width="1600" height="180" fill="#090b21"/>
+  <path stroke="#9939cf" opacity=".56" fill="none" d="M0 720h1600M0 727h1600M0 741h1600M0 764h1600M0 803h1600M0 869h1600M800 700l-2200 200m2200-200L-400 900M800 700L130 900M800 700L440 900M800 700L640 900M800 700v200m0-200 160 200M800 700l360 200M800 700l670 200M800 700l1200 200M800 700l2200 200"/>
+  <rect width="1600" height="900" fill="#04071d" opacity=".32"/>
+</svg>
