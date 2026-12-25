@@ -1,0 +1,35 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: homelab-issuer}
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups: [cert-manager.io]
+      apiVersions: [v1]
+      operations: [CREATE, UPDATE]
+      resources: [certificates, certificaterequests]
+    - apiGroups: [acme.cert-manager.io]
+      apiVersions: [v1]
+      operations: [CREATE, UPDATE]
+      resources: [orders, challenges]
+  matchConditions:
+  - name: private-ca
+    expression: dyn(object.spec).issuerRef.name == 'homelab-ca'
+  validations:
+  - expression: >-
+      request.resource.resource != 'certificates'
+      ? request.userInfo.username == 'system:serviceaccount:cert-manager:cert-manager'
+      : has(dyn(object.spec).dnsNames) && size(dyn(object.spec).dnsNames) == 1 &&
+        dyn(object.spec).dnsNames[0] == request.namespace + '.homelab.home' &&
+        request.namespace in ['tls-test','homepage','argocd','jellyfin','ai'] &&
+        !has(dyn(object.spec).commonName) && !has(dyn(object.spec).ipAddresses) &&
+        !has(dyn(object.spec).uris) && !has(dyn(object.spec).emailAddresses) && !has(dyn(object.spec).otherNames)
+    message: Private issuer requires the assigned namespace and DNS name or a controller-managed request
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: homelab-issuer}
+spec:
+  policyName: homelab-issuer
+  validationActions: [Deny]

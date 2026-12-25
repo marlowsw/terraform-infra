@@ -1,0 +1,11 @@
+apiVersion: trust.cert-manager.io/v1alpha1
+kind: Bundle
+metadata: {name: homelab-trust}
+spec:
+  sources:
+  - useDefaultCAs: true
+  - configMap: {name: homelab-root, key: root.crt}
+  target:
+    configMap: {key: ca-certificates.crt}
+    namespaceSelector:
+      matchLabels: {homelab-trust: enabled}

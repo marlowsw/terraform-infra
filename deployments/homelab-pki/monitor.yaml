@@ -1,0 +1,26 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata: {name: homelab-cert-manager, namespace: cert-manager}
+spec:
+  selector:
+    matchLabels: {app.kubernetes.io/component: controller, app.kubernetes.io/name: cert-manager}
+  endpoints:
+  - port: http-metrics
+    interval: 60s
+    honorLabels: true
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata: {name: homelab-certificates, namespace: cert-manager}
+spec:
+  groups:
+  - name: homelab-pki
+    rules:
+    - alert: HomelabCertificateExpiring
+      expr: certmanager_certificate_expiration_timestamp_seconds{issuer_name="homelab-ca"} - time() < 1209600
+      for: 15m
+      labels: {severity: warning}
+    - alert: HomelabIssuerUnavailable
+      expr: absent(certmanager_clusterissuer_ready_status{name="homelab-ca",condition="True"} == 1)
+      for: 15m
+      labels: {severity: critical}
