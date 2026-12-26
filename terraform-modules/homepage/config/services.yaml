@@ -74,6 +74,14 @@
         description: Homelab dashboard
         icon: homepage.png
 
+- Games:
+    - EverQuest:
+        icon: mdi-castle-22d3ee
+        description: "SmarzQuest · Titanium · 10.0.0.204:5998"
+    - Valheim:
+        icon: mdi-axe-f472b6
+        description: "Smarzheim · Steam · 10.0.0.222:2456"
+
 - Container Registries:
     - Primary Registry:
         href: https://10.0.0.125:8443/repository/
