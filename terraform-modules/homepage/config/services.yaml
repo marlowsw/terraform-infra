@@ -59,6 +59,11 @@
         icon: dns.png      
 
 - Applications:
+    - Open WebUI:
+        href: https://ai.homelab.home/
+        description: Local AI · Ollama
+        icon: mdi-robot-outline-22d3ee
+
     - ArgoCD:
         href: https://rancher-control3:30080/applications
         description: GitOps application management
