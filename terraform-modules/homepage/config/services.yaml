@@ -76,9 +76,13 @@
 
 - Games:
     - EverQuest:
+        href: smarzgame://everquest/
+        target: _self
         icon: mdi-castle-22d3ee
         description: "SmarzQuest · Titanium · 10.0.0.204:5998"
     - Valheim:
+        href: smarzgame://valheim/
+        target: _self
         icon: mdi-axe-f472b6
         description: "Smarzheim · Steam · 10.0.0.222:2456"
 
